@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "my-cli-tool"
+version = "0.1.0"
+description = "一个用 Python 编写的命令行工具"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "photic12138" }]
+dependencies = []
+
+[project.scripts]
+my-cli-tool = "my_cli_tool.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["my_cli_tool*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
